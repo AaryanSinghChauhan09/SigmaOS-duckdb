@@ -19,3 +19,9 @@ cargo test
 ## License
 
 GPL-3.0-or-later
+
+## See Also
+
+Related SigmaOS **big-data** repositories:
+
+- [SigmaOS-trino](../SigmaOS-trino/README.md) — Trino/Presto distributed SQL query federation client in Rust
