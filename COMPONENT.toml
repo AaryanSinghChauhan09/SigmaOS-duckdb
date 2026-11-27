@@ -1,0 +1,6 @@
+[component]
+name = "SigmaOS-duckdb"
+description = "DuckDB integration layer with query planner wrappers and embedded analytics in Rust"
+category = "big-data"
+license = "GPL-3.0-or-later"
+language = "rust"
