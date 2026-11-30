@@ -477,4 +477,83 @@ mod tests {
         assert!(cost.requires_sort);
         assert!(!cost.requires_aggregation);
     }
+
+    #[test]
+    fn test_group_by_sql_clause_aaa() {
+        // Arrange
+        let plan = QueryPlan::from_table("events")
+            .select(["*"])
+            .group_by(["region"]);
+        // Act
+        let sql = plan.to_sql().unwrap();
+        // Assert
+        assert!(sql.contains("GROUP BY region"));
+        assert!(sql.starts_with("SELECT * FROM events"));
+    }
+
+    #[test]
+    fn test_multiple_clauses_combined_aaa() {
+        // Arrange
+        let plan = QueryPlan::from_table("events")
+            .select(["id"])
+            .filter("latency_ms", FilterOp::Gte, LiteralValue::Float(10.5))
+            .filter("region", FilterOp::Neq, LiteralValue::Text("eu".into()))
+            .order_by("id", SortOrder::Asc)
+            .limit(10);
+        // Act
+        let sql = plan.to_sql().unwrap();
+        // Assert
+        assert!(sql.contains("WHERE latency_ms >= 10.5 AND region != 'eu'"));
+        assert!(sql.contains("ORDER BY id ASC"));
+        assert!(sql.ends_with("LIMIT 10"));
+    }
+
+    #[test]
+    fn test_empty_projection_rejected_aaa() {
+        // Arrange
+        let plan = QueryPlan::from_table("events");
+        // Act / Assert
+        assert!(matches!(plan.to_sql(), Err(DuckDbError::EmptyProjection)));
+    }
+
+    #[test]
+    fn test_literal_text_single_quote_escaped_aaa() {
+        // Arrange
+        let plan = QueryPlan::from_table("t").select(["*"])
+            .filter("name", FilterOp::Eq, LiteralValue::Text("o'brien".into()));
+        // Act
+        let sql = plan.to_sql().unwrap();
+        // Assert
+        assert!(sql.contains("'o''brien'"));
+    }
+
+    #[test]
+    fn test_estimate_flags_aggregation_aaa() {
+        // Arrange
+        let mut session = AnalyticsSession::new(DuckDbConfig::default());
+        session.register_table(TableSchema {
+            name: "sales".into(),
+            columns: vec![ColumnDef { name: "amount".into(), col_type: ColumnType::Float64, nullable: true }],
+            estimated_rows: 1000,
+        }).unwrap();
+        let plan = QueryPlan::from_table("sales").select(["amount"]).group_by(["amount"]);
+        // Act
+        let cost = session.validate_and_estimate(&plan).unwrap();
+        // Assert
+        assert!(cost.requires_aggregation);
+        assert!(!cost.requires_sort);
+        assert_eq!(cost.estimated_output_rows, 1000);
+    }
+
+    #[test]
+    fn test_config_defaults_aaa() {
+        // Arrange / Act
+        let cfg = DuckDbConfig::default();
+        // Assert
+        assert_eq!(cfg.memory_limit_mb, 1024);
+        assert_eq!(cfg.threads, 4);
+        assert!(!cfg.read_only);
+        assert!(cfg.database_path.is_none());
+    }
+
 }
