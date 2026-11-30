@@ -519,8 +519,11 @@ mod tests {
     #[test]
     fn test_literal_text_single_quote_escaped_aaa() {
         // Arrange
-        let plan = QueryPlan::from_table("t").select(["*"])
-            .filter("name", FilterOp::Eq, LiteralValue::Text("o'brien".into()));
+        let plan = QueryPlan::from_table("t").select(["*"]).filter(
+            "name",
+            FilterOp::Eq,
+            LiteralValue::Text("o'brien".into()),
+        );
         // Act
         let sql = plan.to_sql().unwrap();
         // Assert
@@ -531,12 +534,20 @@ mod tests {
     fn test_estimate_flags_aggregation_aaa() {
         // Arrange
         let mut session = AnalyticsSession::new(DuckDbConfig::default());
-        session.register_table(TableSchema {
-            name: "sales".into(),
-            columns: vec![ColumnDef { name: "amount".into(), col_type: ColumnType::Float64, nullable: true }],
-            estimated_rows: 1000,
-        }).unwrap();
-        let plan = QueryPlan::from_table("sales").select(["amount"]).group_by(["amount"]);
+        session
+            .register_table(TableSchema {
+                name: "sales".into(),
+                columns: vec![ColumnDef {
+                    name: "amount".into(),
+                    col_type: ColumnType::Float64,
+                    nullable: true,
+                }],
+                estimated_rows: 1000,
+            })
+            .unwrap();
+        let plan = QueryPlan::from_table("sales")
+            .select(["amount"])
+            .group_by(["amount"]);
         // Act
         let cost = session.validate_and_estimate(&plan).unwrap();
         // Assert
@@ -555,5 +566,4 @@ mod tests {
         assert!(!cfg.read_only);
         assert!(cfg.database_path.is_none());
     }
-
 }
