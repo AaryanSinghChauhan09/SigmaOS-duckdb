@@ -16,3 +16,7 @@ DuckDB integration layer providing query planner wrappers, schema validation, an
 
 ## Testing
 Run: cargo test
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-duckdb-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
