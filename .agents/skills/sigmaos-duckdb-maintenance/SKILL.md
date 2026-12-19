@@ -1,6 +1,6 @@
 ---
 name: sigmaos-duckdb-maintenance
-description: Maintain SigmaOS-duckdb (system): DuckDB integration layer with query planner wrappers and embedded analytics in Rust
+description: "Maintain SigmaOS-duckdb (system): DuckDB integration layer with query planner wrappers and embedded analytics in Rust"
 ---
 
 # SigmaOS-duckdb Maintenance & Parity Skill
