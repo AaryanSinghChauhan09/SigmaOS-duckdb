@@ -24,4 +24,4 @@ GPL-3.0-or-later
 
 Related SigmaOS **big-data** repositories:
 
-- [SigmaOS-trino](../SigmaOS-trino/README.md) — Trino/Presto distributed SQL query federation client in Rust
+- [SigmaOS-trino](https://github.com/AaryanSinghChauhan09/SigmaOS-trino) — Trino/Presto distributed SQL query federation client in Rust
