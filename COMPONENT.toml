@@ -4,3 +4,6 @@ description = "DuckDB integration layer with query planner wrappers and embedded
 category = "big-data"
 license = "GPL-3.0-or-later"
 language = "rust"
+
+[maturity]
+status = "implemented"
