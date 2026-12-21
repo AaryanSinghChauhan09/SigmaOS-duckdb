@@ -4,7 +4,7 @@ DuckDB integration layer with query planner wrappers and embedded analytics in R
 
 ## Overview
 
-`SigmaOS-duckdb` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-duckdb` — DuckDB integration layer with query planner wrappers and embedded analytics in Rust. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
