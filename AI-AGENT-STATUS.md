@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-duckdb
 - **Description:** DuckDB integration layer with query planner wrappers and embedded analytics in Rust
-- **Implementation:** Rust crate — 2 source file(s), ~770 LOC
+- **Implementation:** Rust — 2 source file(s), ~770 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs(readme): fix broken relative See Also links to GitHub URLs (2026-12-20)
