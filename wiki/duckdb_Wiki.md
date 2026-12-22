@@ -6,7 +6,7 @@ DuckDB integration layer with query planner wrappers and embedded analytics in R
 
 SigmaOS-duckdb is a SigmaOS component. **Language:** rust · **Category:** big-data
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-duckdb`
 
 **Depends on:** (none)
 
