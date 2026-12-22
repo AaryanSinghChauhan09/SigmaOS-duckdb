@@ -1,27 +1,40 @@
 # SigmaOS-duckdb
 
-DuckDB integration layer — query planner wrappers and embedded analytics in Rust for SigmaOS.
+> DuckDB integration layer — query planner wrappers and embedded analytics in Rust
 
-## Features
+Embeds DuckDB-style analytical SQL into SigmaOS: a query planner wrapper
+and typed result API for in-process analytics without a server.
 
-- Strongly-typed `QueryPlan` builder with projection, filter, grouping, sorting, and limit clauses
-- Schema-aware plan validation against registered table definitions
-- Safe SQL identifier validation and SQL generation
-- Cost estimation for embedded analytical workloads
+## Details
+
+- **Kind:** binary + library (`sigmaos-duckdb`)
+- **Language:** Rust
+- **Maturity:** implemented — see `COMPONENT.toml` for evidence
+- **License:** GPL-3.0-or-later
+
+## Build & Test
+
+```sh
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
 
 ## Usage
 
-```bash
-cargo run -- sample-plan
-cargo test
+```sh
+sigmaos-duckdb "<sql>" [--table NAME] [--rows N] [--limit N]
+    [--where EXPR] [--group COL] [--order COL] [--schema|--plan]
 ```
 
-## License
-
-GPL-3.0-or-later
+Supports the common analytical surface: `SELECT`/`WHERE`/`GROUP BY`/
+`ORDER BY`/`LIMIT`, typed columns (`int`, `bigint`, `float`, `double`,
+`varchar`/`text`/`string`, `bool`/`boolean`, `timestamp`/`datetime`,
+`null`), and explain-plan output.
 
 ## See Also
 
-Related SigmaOS **big-data** repositories:
-
-- [SigmaOS-trino](https://github.com/AaryanSinghChauhan09/SigmaOS-trino) — Trino/Presto distributed SQL query federation client in Rust
+- [SigmaOS-trino](https://github.com/AaryanSinghChauhan09/SigmaOS-trino) —
+  distributed SQL federation counterpart
+- [SigmaOS-data](https://github.com/AaryanSinghChauhan09/SigmaOS-data)
