@@ -37,4 +37,4 @@ Supports the common analytical surface: `SELECT`/`WHERE`/`GROUP BY`/
 
 - [SigmaOS-trino](https://github.com/AaryanSinghChauhan09/SigmaOS-trino) —
   distributed SQL federation counterpart
-- [SigmaOS-data](https://github.com/AaryanSinghChauhan09/SigmaOS-data)
+- [SigmaOS-dbeaver](https://github.com/AaryanSinghChauhan09/SigmaOS-dbeaver)
