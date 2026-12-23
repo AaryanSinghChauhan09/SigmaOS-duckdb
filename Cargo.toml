@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["SigmaOS Project"]
 description = "DuckDB integration layer with query planner wrappers and embedded analytics in Rust"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-duckdb"
 readme = "README.md"
 
 [dependencies]
